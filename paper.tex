@@ -1,0 +1,731 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{\mathbb B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Rad}{\operatorname{Rad}}
+
+\newcommand{\gE}{g_{\mathrm{E}}}
+\newcommand{\Sph}{S}
+\newcommand{\vol}{\,dV}
+\newcommand{\ars}{\,dA}
+\newcommand{\HS}{H^1}
+\newcommand{\et}{\mathcal T}
+\newcommand{\rot}{\mathcal K}
+\newcommand{\ph}{\varphi}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\Ga}{\mathcal G}
+\hypersetup{pdftitle={A sharp local boundary area theorem under scalar and mean curvature bounds},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries A sharp local boundary area theorem\\ under scalar and mean curvature bounds\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 27 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We answer Hui-Hsien Wang's boundary area question and prove
+Xiaodong Wang's corresponding conjecture in a
+$C^{0,\alpha}$ neighborhood of the Euclidean ball, under the weaker
+assumptions of nonnegative scalar curvature and boundary mean
+curvature at least $n-1$. In every dimension $n\ge3$ the boundary
+area is at most that of the unit sphere, with equality only for the
+Euclidean unit ball. We obtain a quantitative deficit estimate with
+optimal leading coefficients for the integrated curvature excess
+and a quadratic metric energy. The proof uses a divergence gauge
+allowing tangential motion of the boundary. In this gauge a weighted
+curvature identity and the first Steklov eigenvalue of the ball
+control the trace term of the second variation.
+
+\section{The boundary area deficit}
+
+Hui-Hsien Wang \cite[p.~397, Remark~3]{HW} asked in 1999
+whether the least boundary principal curvature times the
+area radius of the boundary is at most one under nonnegative
+Ricci curvature. For positive least curvature one can normalize
+it to one. In these terms Xiaodong Wang
+\cite[Conjecture~2, p.~5 of the preprint]{Wang} conjectured
+that a compact Riemannian $n$-manifold with nonnegative Ricci
+curvature and all boundary principal curvatures at least one
+satisfies
+\[
+                     |\partial M|\le |\mathbb S^{n-1}|.
+\]
+In dimension three Xiaodong Wang proved the global bound and
+rigidity by combining a boundary eigenvalue estimate with
+Hersch's inequality \cite[Theorem~7]{Wang}. In all dimensions
+Yan and Zhu \cite[\S1.1]{YZ} proved compactness starting from
+completeness and singled out the sharp area problem.
+The induced boundary metric is free to vary, and the Gauss
+equation under a Ricci bound leaves the individual normal
+sectional curvatures uncontrolled.
+
+Recent perturbations of the ball violate the proposed sharp
+Steklov lower bound under the same curvature assumptions
+\cite{SWW}. For the area problem Li and Zhao
+\cite[version~1, Theorem~1.3 and Remark~5.5]{LZ} established
+a first-order obstruction to conformal counterexamples, leaving
+open higher-order variations tangent to the kernel. We prove
+the nonlinear comparison for all nearby metrics, even after
+taking the trace of both curvature inequalities.
+
+Let $B$ be the closed unit ball in $\R^n$, $S=\partial B$,
+$m=n-1$ and $\gE$ the Euclidean metric. Write $\nu$ for the
+Euclidean outward unit normal. For a metric $g$, let $R_g$ be
+its scalar curvature and let $H_g$ be the trace of its boundary
+second fundamental form, with outward principal curvatures
+positive on a Euclidean sphere. Define
+\begin{align*}
+ A_g&=|S|_g,\qquad A_0=|S|_{\gE},\\
+ \mu_g&=\int_B R_g\vol_g+2\int_S(H_g-m)\ars_g .
+\end{align*}
+We use Euclidean norms and derivatives for tensors on $B$.
+Integrals without measures are Euclidean. For a symmetric
+two-tensor $h$ put
+\[
+          \E(h)=\int_B|\nabla h|^2+m\int_S h(\nu,\nu)^2.
+\]
+
+\begin{theorem}\label{main}
+Fix $n\ge3$ and $0<\alpha<1$. There are constants $C,\eta_0>0$
+depending only on $n,\alpha$ with the following property.
+Suppose $g$ is a smooth metric on $B$ with
+\[
+ \eta=\|g-\gE\|_{C^{0,\alpha}(B)}<\eta_0,\qquad
+ R_g\ge0,\qquad H_g\ge m .
+\]
+There exists a smooth diffeomorphism $\ph:B\to B$ such that
+$h=\ph^*g-\gE$ satisfies
+\begin{equation}\label{slice}
+ \dv h=0\ \text{in }B,\qquad h(\nu,\cdot)|_{TS}=0,\qquad
+ \|h\|_{C^{0,\alpha}}\le C\eta .
+\end{equation}
+In these coordinates
+\begin{equation}\label{deficit}
+      2(A_0-A_g)\ \ge\
+      (1-C\eta)\,\mu_g+
+      \left(\frac14-C\eta\right)\E(h).
+\end{equation}
+In particular $A_g\le A_0$, with equality if and only if
+$(B,g)$ is isometric to the Euclidean unit ball.
+The leading coefficients $1$ and $1/4$ in \eqref{deficit}
+are optimal in the local gauge constructed below.
+\end{theorem}
+
+The only small quantity required in this theorem is a
+H\"older norm of the metric coefficients. In particular there
+is no upper bound on any derivative of the curvature.
+The original scale-invariant formulation follows even when
+the minimum mean curvature is uncontrolled from above.
+
+\begin{corollary}\label{scaled}
+If $R_g\ge0$ and $g$ lies in a sufficiently small
+$C^{0,\alpha}$ neighborhood of $\gE$, then
+\[
+  \left(\min_{S}\lambda_{\min}(\II_g)\right)
+           \left(\frac{A_g}{A_0}\right)^{1/m}
+  \ \le\ \frac{\min_S H_g}{m}
+           \left(\frac{A_g}{A_0}\right)^{1/m}\ \le\ 1 .
+\]
+Equality in the upper bound holds precisely for Euclidean
+round balls. Here principal curvatures are taken relative to
+the induced metric.
+\end{corollary}
+
+\begin{proof}
+The first inequality compares the smallest principal curvature
+with the average. Put $r=(A_g/A_0)^{1/m}$.
+If $r\min_S H_g\ge m$, the metric $r^{-2}g$ has area $A_0$
+and mean curvature at least $m$. It is still close to $\gE$
+because $r=1+O(\eta)$. Theorem~\ref{main} therefore identifies
+it with the Euclidean unit ball.
+\end{proof}
+
+For the weaker trace hypotheses a neighborhood restriction is
+essential. Prolate Euclidean ellipsoids with fixed transverse
+semiaxes of radius less than $(n-2)/(n-1)$ have unbounded
+boundary area as their long axis grows.
+Their $n-2$ parallel principal curvatures are each
+at least the reciprocal of the transverse radius and the
+meridional curvature is positive.
+
+The proof has two independent parts. Sections~\ref{sec:flux}
+and~\ref{sec:hessian} establish the estimate using only
+$C^0$ smallness once the first two conditions of \eqref{slice}
+hold. Section~\ref{sec:gauge} constructs those coordinates.
+The freedom to move points along $S$ is important. In local
+scalar curvature rigidity with prescribed boundary metric,
+as in \cite{BM,GW}, a change of coordinates generally fixes
+the boundary pointwise. Here the mixed boundary components of
+$h$ can instead be set to zero. This makes the boundary flux
+of scalar curvature particularly simple.
+
+\section{A weighted curvature identity}\label{sec:flux}
+
+For now write $g=\gE+h$ with $\dv h=0$, $h_{\nu T}=0$
+and $\eps=\|h\|_\infty$ small. Put
+\[
+   t=\tr_{\gE} h,\qquad f=h(\nu,\nu),\qquad
+   s=\tr_{\gE|_{TS}} h_T=t|_S-f ,
+\]
+where $h_T$ is the tangential restriction. We shall use
+\begin{equation}\label{energy}
+        \|h\|_{\HS(B)}^2+\|h\|_{L^2(S)}^2\le C\E(h).
+\end{equation}
+Indeed subtract the constant tensor given by the average of
+$h$ over $B$. The difference is controlled in both norms by
+the Poincar\'e and trace inequalities. On constant symmetric
+tensors $K$, the $L^2(S)$ norm of $K(\nu,\nu)$ is a norm
+since the unit normals fill the sphere. This controls the
+average as well.
+
+For a smooth function $v$ put
+\[
+   \mu_g(v)=\int_B v R_g\vol_g+2\int_S v(H_g-m)\ars_g .
+\]
+In particular $\mu_g(1)=\mu_g$.
+
+\begin{lemma}\label{flux}
+For every smooth $v$,
+\begin{align}
+ \mu_g(v)&=\int_B\langle\nabla t,\nabla v\rangle
+                         -\int_S sv+\mathcal R(v),\label{weighted}\\
+ |\mathcal R(v)|&\le C\left(\|v\|_\infty\E(h)
+                    +\eps\|\nabla v\|_{L^2(B)}\E(h)^{1/2}\right).
+ \label{weighted-err}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Write $J=dV_g/dV_{\gE}$, $w=dA_g/dA_{\gE}$, and
+$C^k_{ij}=(\nabla^g-\nabla)^k_{ij}$. The Ricci formula gives
+\begin{align}
+ J R_g&=\dv V+Q,\qquad
+ V^k=J\left(g^{ij}C^k_{ij}-g^{ik}C^j_{ij}\right),
+ \label{density}\\
+ Q&=Jg^{ij}(C^k_{i\ell}C^\ell_{jk}-C^k_{ij}C^\ell_{k\ell}).
+ \notag
+\end{align}
+Indeed, on moving the derivatives of $C$ into the divergence,
+one uses $\nabla_kJ=JC^\ell_{k\ell}$ and
+$\nabla_k g^{ij}=-C^i_{k\ell}g^{\ell j}-C^j_{k\ell}g^{i\ell}$.
+Thus $Q$ is quadratic in $\nabla h$ with smooth coefficients
+in $h$. The linear part of $V$ is $\dv h-\nabla t=-\nabla t$.
+In particular $|V+\nabla t|\le C\eps|\nabla h|$.
+
+Let $\gamma=\gE|_{TS}$, $q=g|_{TS}$ and $N=\sqrt{1+f}$.
+Along $S$, $J=wN$ and the $g$-normal is $\nu/N$.
+In a Euclidean orthonormal frame with tangential indices $a,b$
+we have
+\[
+  (\nabla_a h)_{b\nu}=f\gamma_{ab}-h_{ab}=N^2\gamma_{ab}-q_{ab}.
+\]
+This follows by differentiating $h_{b\nu}=0$ along $S$.
+Using $C^k_{ij}=\frac12g^{k\ell}
+(\nabla_i h_{j\ell}+\nabla_j h_{i\ell}-\nabla_\ell h_{ij})$
+in \eqref{density}, the pure normal terms cancel and we get
+\[
+ \begin{aligned}
+ \langle V,\nu\rangle
+ &=\frac wN\left(N^2\tr_q\gamma-m-
+                           \tr_q(\nabla_\nu h)_T\right),\\
+ 2w H_g&=\frac wN\left(2m+\tr_q(\nabla_\nu h)_T\right).
+ \end{aligned}
+\]
+For the second identity, the tangential Lie derivative of
+$g$ along $\nu$ is $2q+(\nabla_\nu h)_T$ on $S$. Consequently
+\begin{equation}\label{nodiff}
+ \langle V,\nu\rangle+2w(H_g-m)
+      =w\left(N\tr_q\gamma+\frac mN-2m\right)
+      =-s+O(|h|^2).
+\end{equation}
+The cancellation of all normal derivatives in this formula
+allows us to integrate \eqref{density} against $v$ without
+any boundary derivative estimate. The bounds on $Q$ and $V$,
+together with \eqref{energy}, prove the lemma.
+\end{proof}
+
+\begin{lemma}\label{stek}
+If $R_g\ge0$ and $H_g\ge m$, then
+\begin{align}
+ \left|\int_B|\nabla t|^2-\int_S ts\right|
+      &\le C\eps\big(\mu_g+\E(h)\big),\label{grad-trace}\\
+ \int_S fs &\le C\eps\big(\mu_g+\E(h)\big).\label{fs}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{flux} with $v=t$ and use
+$|\mu_g(t)|\le\|t\|_\infty\mu_g$ to obtain
+\eqref{grad-trace}. The test $v=1$ gives
+$|\int_S s|\le \mu_g+C\E(h)$. Let $\bar t$ denote the average
+of $t$ on $S$. The Steklov inequality of the Euclidean unit ball is
+\[
+                  \int_S(t-\bar t)^2\le\int_B|\nabla t|^2 .
+\]
+Indeed harmonic extension minimizes Dirichlet energy and its
+spherical harmonics of degree $k$ have normal derivative $k$
+times their boundary value. It follows that
+\begin{align*}
+ 2\int_S ts
+ &\le\int_S(t-\bar t)^2+\int_S s^2+2\bar t\int_S s\\
+ &\le\int_S ts+\int_S s^2+C\eps\big(\mu_g+\E(h)\big).
+\end{align*}
+Since $t-s=f$ on $S$, this proves \eqref{fs}.
+\end{proof}
+
+\section{The second variation with a variable boundary metric}
+\label{sec:hessian}
+
+Consider the Einstein--Hilbert functional with boundary terms
+\[
+       \mathcal F(g)=\mu_g+2 A_g
+              =\int_B R_g\vol_g+2\int_S(H_g-m+1)\ars_g.
+\]
+The area term makes the first variation vanish at the flat ball.
+The trace of the perturbation contributes a positive Dirichlet
+energy to the second variation. Lemma~\ref{stek} will compensate
+for that term.
+
+\begin{proposition}\label{second}
+In the gauge of Section~\ref{sec:flux},
+\begin{align}
+4\big(\mathcal F(g)-\mathcal F(\gE)\big)
+  &=-\int_B|\nabla h|^2+\int_B|\nabla t|^2 \notag\\
+  &\quad+\int_S(2fs-mf^2-s^2)+O(\eps\E(h)).
+\label{hess}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+By \eqref{density} and \eqref{nodiff} the interior density
+after integration is $Q$ and the boundary density is
+$w(N\tr_q\gamma+m/N-2m+2)$. The first is quadratic in the
+first derivatives and the second contains no derivatives.
+Retaining the terms of order two thus gives errors bounded by
+$C\eps|\nabla h|^2$ and $C\eps|h|^2$ respectively.
+
+In $Q$ use the linear connection difference
+$2C^{(1)k}_{ij}=\partial_i h_{jk}+\partial_j h_{ik}-\partial_k h_{ij}$.
+The contractions over $i,j$ and over $k,\ell$ in the second
+product are $-\partial_k t/2$ and $\partial_k t/2$ because
+$\dv h=0$. The first product gives the squared gradient and
+a mixed term. Explicitly,
+\[
+ 4Q=-|\nabla h|^2+|\nabla t|^2+
+        2\partial_\ell h_{ik}\partial_k h_{i\ell}
+                   +O(\eps|\nabla h|^2).
+\]
+Integrate the mixed term by parts in $\ell$. Its interior
+contribution vanishes by $\dv h=0$. On the boundary its
+integral before the factor two equals
+\[
+ \int_S\left(f\,\partial_\nu f+
+                     h_{ab}(\nabla_b h)_{a\nu}\right)
+       =\int_S(2fs-mf^2-|h_T|^2).
+\]
+Here $\nu$ is extended radially and the normal component of
+$\dv h=0$ gives $\partial_\nu f=s-mf$.
+
+For the boundary density use
+$w=1+s/2+s^2/8-|h_T|^2/4+O(|h|^3)$ and
+$\tr_q\gamma=m-s+|h_T|^2+O(|h|^3)$. This gives
+\[
+ w\left(N\tr_q\gamma+\frac mN-2m+2\right)
+ =2+\frac12|h_T|^2-\frac14s^2-\frac12 fs
+       +\frac m4f^2+O(\eps|h|^2).
+\]
+Adding the densities cancels the tangential tensor norm.
+Equation \eqref{energy} controls the remainders.
+\end{proof}
+
+By \eqref{grad-trace} the two trace terms
+$\int_B|\nabla t|^2-\int_S s^2$ in \eqref{hess} contribute
+$\int_S fs+O(\eps(\mu_g+\E(h)))$. Equation \eqref{fs} now
+gives
+\begin{equation}\label{basic}
+   \mu_g+2(A_g-A_0)
+        \le -\tfrac14\E(h)+C\eps\big(\mu_g+\E(h)\big).
+\end{equation}
+This proves the estimate once the gauge is available.
+
+The same argument gives a comparison allowing curvature errors.
+For arbitrary signs put
+\[
+  M_g=\int_B|R_g|\vol_g+2\int_S|H_g-m|\ars_g .
+\]
+Replacing $\mu_g$ in the error bounds by $M_g$ is valid since
+$|\mu_g(v)|\le\|v\|_\infty M_g$. Thus every sufficiently
+$C^0$-small perturbation in this gauge satisfies
+\[
+  2(A_0-A_g)\ge \mu_g+\tfrac14\E(h)-C\eps(M_g+\E(h)).
+\]
+
+In particular, the scale-invariant bound of
+Corollary~\ref{scaled} has a quantitative form. For the metrics
+there, put $\widehat g=r^{-2}g$ with
+$r=(A_g/A_0)^{1/m}$ and write
+\[
+   d=1-\frac{\min_S H_{\widehat g}}{m},\qquad
+   P=\int_B R_{\widehat g}\vol_{\widehat g}
+       +2\int_S(H_{\widehat g}-\min_S H_{\widehat g})\ars_{\widehat g}.
+\]
+Then $\mu_{\widehat g}=P-2mA_0d$ and
+$M_{\widehat g}\le P+2mA_0d$. Since $A_{\widehat g}=A_0$,
+the preceding estimate applied in the coordinates of
+Section~\ref{sec:gauge} gives
+\[
+   2mA_0d\ge(1-C\eta)P+
+                   \left(\tfrac14-C\eta\right)\E(\widehat h),
+\]
+where $\widehat h$ is the perturbation in those coordinates.
+
+\section{Boundary-preserving coordinates at H\"older regularity}
+\label{sec:gauge}
+
+We use inverse coordinates so that the metric enters the
+equation without differentiation or composition. The linear
+problem is the elasticity system with vanishing normal
+displacement and prescribed tangential traction. We give its
+estimate to specify the regularity required of the data.
+
+Write $DX=(\partial_jX_i)_{ij}$ and $LX=DX+DX^{\mathsf T}$.
+Let $\rot=\{x\mapsto Kx:K^{\mathsf T}=-K\}$ and let $\Pi$ be
+the orthogonal projection onto $\rot$ in $L^2(B)$. Let
+$\et$ be the space of $\HS$ vector fields tangent to $S$ in the
+trace sense, and set $\et_0=\et\cap\ker\Pi$. The colon denotes
+Euclidean matrix contraction.
+
+\begin{lemma}\label{linear}
+For a matrix field $P$ and vector field $b$ of class
+$C^{0,\alpha}$ there is a unique $W\in\et_0$ satisfying
+\begin{equation}\label{weak}
+       \int_B LW:DZ=\int_B(P:DZ+b\cdot Z)
+                         \qquad (Z\in\et_0).
+\end{equation}
+The solution operator $\mathcal L(P,b)=W$ is bounded into
+$C^{1,\alpha}(\overline B)$.
+\end{lemma}
+
+\begin{proof}
+Korn's inequality gives coercivity on $\et_0$. Indeed
+$\int LW:DW=\frac12\int |LW|^2$, and the only infinitesimal
+rigid motions tangent to $S$ are rotations. The weak solution
+and its $\HS$ estimate follow by Lax--Milgram. Subtracting
+from $b$ the unique rotation representing the restriction of
+the right hand side to $\rot$ makes \eqref{weak} hold on
+all of $\et$. The adjustment is bounded in every fixed smooth
+norm by $C(\|P\|_\infty+\|b\|_\infty)$.
+
+Smooth data give smooth solutions. In the interior this follows
+from ellipticity. Rotating the data and the solution together
+preserves the weak problem, so the bounded weak solution operator
+gives all angular derivatives in $\HS$ for smooth data.
+In a boundary collar the equation determines the second radial
+derivative because the principal matrix in a unit normal
+direction $\xi$ is $I+\xi\otimes\xi$. Successive differentiation
+gives all derivatives in $L^2$, hence smoothness up to $S$.
+
+We prove the H\"older estimate for smooth data by contradiction.
+Otherwise there would be solutions with $\|W_j\|_{1,\alpha}=1$
+and data tending to zero in $C^{0,\alpha}$. We use the adjusted
+data. Compactness and the weak estimate give $W_j\to0$ in
+$C^1$. Two points at distance $r_j\downarrow0$ must therefore
+witness a gradient difference of size at least $c r_j^\alpha$
+for some fixed $c>0$.
+
+If the distance to $S$ divided by $r_j$ tends to infinity,
+subtract the first-order Taylor polynomial at the first point,
+dilate about that point by $r_j$, and divide the result by
+$r_j^{1+\alpha}$. A subsequence converges in $C^1$ on compact
+sets to a nonaffine entire solution of $\dv LW=0$ with growth
+$O(1+|x|^{1+\alpha})$. Indeed the constant part of $P_j$
+integrates to zero against interior gradients, its rescaled
+oscillation tends to zero and the lower-order data acquire a
+factor $r_j^{1-\alpha}$.
+
+In the remaining case pass to a subsequence for which the
+two distances to $S$ are $O(r_j)$. Center a boundary chart at
+the nearest boundary point to the first point. Use orthonormal
+coordinates there and a smooth frame taking the last component
+to the normal on the boundary. By rotations the charts have
+uniform bounds. On a fixed half ball the transformed field $U_j$
+has last component zero on the flat face and satisfies
+\[
+ \int \mathscr A(x)DU_j:DZ
+          =\int (P'_j:DZ+b'_j\cdot Z)
+\]
+for tests supported away from the curved face, with last component
+zero on the flat face. Here $\mathscr A$ is smooth,
+$\mathscr A(0)D=D+D^{\mathsf T}$,
+$P'_j\to0$ in $C^{0,\alpha}$ and $b'_j\to0$ uniformly.
+Indeed the terms from differentiating the frame acting on
+$U_j$ contribute $O(U_j)$ to the gradient data and
+$O(U_j,DU_j)$ to the lower-order data. The change of frame
+preserves a positive lower bound for the gradient quotient,
+since its additional differences are $O(r_j)$.
+
+Subtract the first-order Taylor polynomial of $U_j$ at zero
+and rescale as before. This polynomial has last component zero
+on the flat face. The constant matrix
+$\mathscr A(0)DU_j(0)-P'_j(0)$ integrates to zero against the
+allowed gradients, since its tangential traction vanishes by
+the boundary equation at zero. On bounded sets the remaining
+data tend to zero, using
+$r_j^{-\alpha}|\mathscr A(r_jx)-\mathscr A(0)|=O(r_j^{1-\alpha})$.
+The limit is thus a nonaffine solution on a half space
+with zero normal displacement and zero tangential traction.
+Reflect its tangential components evenly and its normal component
+oddly. The weak equation on the whole space follows by adding
+each test to its reflected vector field and restricting to the
+half space.
+
+In both cases an entire solution of subquadratic growth is
+affine. For example, the symbol $|\xi|^2 I+\xi\otimes\xi$ is
+invertible away from zero, so the Fourier transform is supported
+at zero. This contradicts the two-point gradient difference.
+Finally approximate the data uniformly by smooth data bounded
+in $C^{0,\alpha}$, using extension and mollification. Compactness
+in $C^1$ and uniqueness give the same estimate for the limit.
+\end{proof}
+
+\begin{proposition}\label{gauge}
+The coordinates in \eqref{slice} exist for every smooth metric
+sufficiently close to $\gE$ in $C^{0,\alpha}$. They can be
+chosen smoothly along smooth finite-dimensional families of
+such metrics, with the identity at $\gE$.
+\end{proposition}
+
+\begin{proof}
+For $Y\in C^{1,\alpha}\cap\et$ near zero put
+\[
+  \psi(x)=F(x,Y(x)),\qquad
+  F(x,y)=\frac{x+y}{\sqrt{1+|y|^2}},\qquad
+  C_Y(x)=D_yF(x,Y(x)).
+\]
+This is a chart for maps near the identity preserving $S$.
+Indeed $D_yF(x,0)=I$, and on $S$ the condition $|F(x,y)|=1$
+is precisely $x\cdot y=0$. Smallness in $C^1$ makes $\psi$ a
+diffeomorphism of $B$. Then $C_Y$ carries the tangent space at
+$x\in S$ onto the tangent space at $\psi(x)$.
+
+Let $\ph=\psi^{-1}$, $h=\ph^*g-\gE$, $P_0=D\psi$ and
+$Z_\psi\circ\psi=C_Y Z$. In Cartesian coordinates,
+\begin{align}
+ \int_B h:DZ_\psi
+   &=\int_B\big(P_0^{-\mathsf T}gP_0^{-1}-I\big):
+      \big(D(C_Y Z)P_0^{-1}\big)\det P_0 \notag\\
+   &=\int_B \big(P(g,Y):DZ+b(g,Y)\cdot Z\big).
+ \label{inverse}
+\end{align}
+Both coefficients in the last line are smooth functions of
+$x,g(x),Y(x),DY(x)$. In particular they depend smoothly on the
+Banach space variables $g\in C^{0,\alpha}$ and
+$Y\in C^{1,\alpha}\cap\et$, with values in $C^{0,\alpha}$.
+
+Apply the implicit function theorem to the map
+\[
+      (g,Y)\longmapsto
+      \big(\mathcal L(P(g,Y),b(g,Y)),\,\Pi Y\big)
+\]
+with target $(C^{1,\alpha}\cap\et_0)\times\rot$.
+At $(\gE,0)$ its derivative in $Y$ is the isomorphism
+$X\mapsto (-(I-\Pi)X,\Pi X)$, since the first factor in
+the integrand of \eqref{inverse} has derivative $-LX$ and
+vanishes at the base point. Choose the local solution with
+both outputs zero. It satisfies $\|Y\|_{1,\alpha}\le C\eta$.
+The first output makes \eqref{inverse} vanish on $\et_0$.
+For each rotation $K\in\rot$ the field
+$Z=C_Y^{-1}(K\circ\psi)$ is tangent, and its transformed field
+is $K$. Hence \eqref{inverse} vanishes on it by symmetry of $h$.
+These fields project onto $\rot$ since their projections are
+close to the identity map on $\rot$. Thus the left side of
+\eqref{inverse} vanishes for every tangent test field, giving
+the divergence and mixed boundary conditions in weak form.
+The estimate on $h$ follows from
+$h\circ\psi=P_0^{-\mathsf T}gP_0^{-1}-I$.
+
+We detail smoothness because the chart uses only one derivative
+of the coordinates. Let $\theta_z$ be a smooth local family of
+diffeomorphisms of $B$ preserving $S$, with $\theta_0$ the
+identity. For smooth $g$ the map $\psi\circ\theta_z$, represented
+in our chart by $Y_z$, gives the same $h$ for the input
+$\theta_z^*g$. Its first output is therefore zero.
+Its second output $\Pi Y_z$ is smooth in $z$. Indeed each
+coefficient is an integral of the pointwise inverse chart
+applied at $(x,\psi(\theta_z(x)))$ against a fixed rotation.
+Changing variables to $\theta_z(x)$ removes the parameter
+from the argument of $\psi$. If $g$ also varies smoothly in
+parameters, this integral is jointly smooth by the initial
+implicit function theorem for $Y$.
+
+For small $z$ these fields lie in the uniqueness neighborhood,
+since $\|Y_z\|_{1,\alpha}\le C(\|Y\|_{1,\alpha}+|z|)$ after
+shrinking the original neighborhood. Inverting the same map
+with the prescribed second output shows that $Y_z$ is smooth
+in $z$ with values in $C^{1,\alpha}$. Interior flows and
+rotations thus give all interior derivatives and all angular
+derivatives up to $S$, with one further derivative in
+$C^{0,\alpha}$.
+
+Finally, $\dv P(g,Y)=b(g,Y)$ by \eqref{inverse}.
+In a boundary collar this equation gives the radial derivative
+of the flux $P(g,Y)\nu$ in terms of angular derivatives, $P$
+and $b$. At the Euclidean solution the derivative of this flux
+with respect to $\partial_\nu Y$ is $-I-\nu\otimes\nu$.
+It stays invertible for small data. Thus the radial derivative
+of the flux is continuous, and pointwise inversion for
+$\partial_\nu Y$ gives a second continuous radial derivative.
+Iterating, also after tangential and parameter differentiation,
+proves the required smoothness. The weak conditions already
+obtained now hold classically.
+\end{proof}
+
+\begin{proof}[Proof of the comparison in Theorem~\ref{main}]
+Use Proposition~\ref{gauge} and apply \eqref{basic} to the
+pulled-back metric. The geometric integrals are unchanged and
+$\eps\le C\eta$. This proves \eqref{deficit}. For sufficiently
+small $\eta_0$ both coefficients are positive, so equality in
+the area comparison forces $\E(h)=0$. Equation \eqref{energy}
+gives $h=0$. The converse holds by isometry invariance.
+\end{proof}
+
+\section{Optimality of the two leading coefficients}
+
+We first take $g_r=r^2\gE$ with $r<1$ tending to one. Here
+$\mu_{g_r}=2m(r^{-1}-1)r^m A_0$ and
+$2(A_0-A_{g_r})/\mu_{g_r}\to1$. This proves optimality of the
+curvature coefficient.
+
+To test the energy coefficient we keep $R=0$ and $H=m$
+exactly. Choose a nonzero even smooth function $u$ supported
+in the interior of $B$ and put
+\[
+ P_{ij}=\delta_{ij}\Delta-\partial_i\partial_j,\qquad
+ k_{ij}=\left(P_{i1}P_{j1}
+             -\frac{1}{n-1}P_{ij}P_{11}\right)u.
+\]
+This even symmetric tensor has zero divergence and zero trace
+by $\partial_i P_{ij}=0$, $\tr P=(n-1)\Delta$ and
+$P^2=\Delta P$. Moreover
+$k_{11}=\frac{n-2}{n-1}P_{11}^2u$ is nonzero, since a
+compactly supported function annihilated by $P_{11}^2$ vanishes
+by Fourier transformation.
+
+Let $g_z=\gE+zk$ for small real $z$ and put $c=(n-2)/2$.
+Solve for a positive even function $U_z$ near one by
+\[
+ \begin{cases}
+ -\dfrac{4(n-1)}{n-2}\Delta_{g_z}U_z+R_{g_z}U_z=0
+                                      &\text{in }B,\\[3pt]
+ \partial_\nu U_z+c U_z=c U_z^{n/(n-2)}
+                                      &\text{on }S .
+ \end{cases}
+\]
+The linearization at $z=0$, $U_0=1$ is a constant multiple
+of the Laplacian in the interior with boundary operator
+$\partial_\nu-1$. Its kernel consists of linear functions, all
+odd. Thus the Robin problem is invertible on even functions
+by the Fredholm alternative and the Schauder estimates, from
+$C^{2,\alpha}$ to $C^{0,\alpha}(B)\times C^{1,\alpha}(S)$.
+The implicit function theorem and elliptic regularity give
+smooth dependence. Since the linearized scalar curvature
+$\dv\dv k-\Delta\tr k$ vanishes and $k$ is supported away from
+$S$, we have $U_z=1+O(z^2)$ in every fixed smooth norm.
+
+The conformal change formulas show that
+$\widehat g_z=U_z^{4/(n-2)}g_z$ has $R=0$ and $H=m$.
+In fact its boundary is umbilic since $g_z$ is Euclidean near
+$S$. The derivative of the gauge correction at zero vanishes.
+Indeed $k$ already satisfies the two linear conditions in
+\eqref{slice}, so $\int_B k:DZ=0$ for every tangent test field
+in \eqref{inverse}. By Proposition~\ref{gauge} the gauged
+perturbation is $h_z=zk+O(z^2)$ in $C^1$. Formula \eqref{hess}
+then gives
+\[
+   \lim_{z\to0}\frac{2(A_0-A_{\widehat g_z})}{\E(h_z)}
+      =\frac14,
+\]
+since $\E(k)=\int_B|\nabla k|^2>0$. This proves the remaining
+assertion of Theorem~\ref{main}.
+
+\section*{Acknowledgment}
+I asked Astra, an AI assistant from OpenAI, to pursue questions
+that had attracted continuing attention and to seek improvements
+over the strongest results on the same problem. In following
+up the geometry of Ricci curvature and convex boundaries,
+Astra selected the area question, developed the argument,
+checked the variations and the coordinate construction, and
+drafted the manuscript.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BM}
+S. Brendle and F. C. Marques,
+Scalar curvature rigidity of geodesic balls in $S^n$,
+J. Differential Geom. \textbf{88} (2011), 379--394.
+\arxiv{1005.2782}.
+
+\bibitem{GW}
+L. Gong and J. Wei,
+Sharp local scalar-curvature rigidity of spherical caps,
+\arxiv{2610.29579v2}, 2026.
+
+\bibitem{LZ}
+F. Li and Y. Zhao,
+Conformal boundary deformations under Ricci lower bounds:
+eigenvalue counterexamples and area obstructions,
+\arxiv{2608.25391v1}, 2026. The area results cited here appear
+in the first version.
+
+\bibitem{SWW}
+J. Sun, L. Wang and T. Wang,
+Counterexamples to Escobar's conjecture,
+\arxiv{2608.23063}, 2026.
+
+\bibitem{HW}
+H.-H. Wang,
+Boundary convexity on manifolds with nonnegative Ricci curvature,
+Pacific J. Math. \textbf{191} (1999), 393--398.
+\href{https://doi.org/10.2140/pjm.1999.191.393}{doi:10.2140/pjm.1999.191.393}.
+
+\bibitem{Wang}
+X. Wang,
+On compact Riemannian manifolds with convex boundary and Ricci
+curvature bounded from below,
+J. Geom. Anal. \textbf{31} (2021), 3988--4003.
+\href{https://doi.org/10.1007/s12220-020-00422-1}{doi:10.1007/s12220-020-00422-1}.
+\arxiv{1908.03069}.
+
+\bibitem{YZ}
+Z. Yan and X. Zhu,
+Nonnegative Ricci curvature and uniformly convex boundary forces compactness,
+\arxiv{2605.31477}, 2026.
+\end{thebibliography}
+\end{document}
